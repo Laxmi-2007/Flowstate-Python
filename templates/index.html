@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flowstate | Kanban Task & Bug Tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">F</span><span>flowstate</span></a>
+    <span class="tagline">MAKE PROGRESS VISIBLE.</span>
+    <span class="status"><i></i> PYTHON BACKEND</span>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">YOUR WORKSPACE</p>
+        <h1>Move work <span>forward.</span></h1>
+        <p class="sub">A clear view of every task, bug and next step.</p>
+      </div>
+      <button class="primary" id="addBtn">＋ Add issue</button>
+    </section>
+
+    <section class="toolbar">
+      <div class="search-wrap">
+        <input id="searchInput" placeholder="Search by title or ID..." aria-label="Search tasks">
+        <select id="searchMethod" aria-label="Search algorithm">
+          <option value="linear">Linear search</option>
+          <option value="binary">Binary search (ID)</option>
+        </select>
+        <button class="secondary" id="searchBtn">Search</button>
+      </div>
+      <label class="sort-label">SORT
+        <select id="sortSelect">
+          <option value="id">Recently added</option>
+          <option value="priority">Priority</option>
+          <option value="title">Title</option>
+        </select>
+      </label>
+    </section>
+
+    <div id="message" class="message" role="status"></div>
+    <section class="board" id="board">
+      <div class="column" data-status="BACKLOG"><div class="column-head"><h2>Backlog</h2><span class="count">0</span></div><div class="cards"></div></div>
+      <div class="column" data-status="IN_PROGRESS"><div class="column-head"><h2>In progress</h2><span class="count">0</span></div><div class="cards"></div></div>
+      <div class="column" data-status="REVIEW"><div class="column-head"><h2>Review</h2><span class="count">0</span></div><div class="cards"></div></div>
+      <div class="column" data-status="DONE"><div class="column-head"><h2>Done</h2><span class="count">0</span></div><div class="cards"></div></div>
+    </section>
+
+    <section class="dsa-panel">
+      <div class="section-title"><div><p class="eyebrow">UNDER THE HOOD</p><h2>DSA workspace</h2></div><span class="pill">LIVE OPERATIONS</span></div>
+      <div class="dsa-grid">
+        <article class="dsa-card"><span class="dsa-icon">⇢</span><h3>Queue · FIFO</h3><p>Pending backlog tasks are processed first-in, first-out.</p><div class="dsa-value" id="queueValue">Loading…</div><button class="text-btn" id="processQueue">Process next task →</button></article>
+        <article class="dsa-card"><span class="dsa-icon">↶</span><h3>Stack · LIFO</h3><p>Recent actions are stored with the newest action on top.</p><div class="dsa-value" id="stackValue">Loading…</div><button class="text-btn" id="popStack">Pop latest action →</button></article>
+        <article class="dsa-card"><span class="dsa-icon">⌕</span><h3>Searching</h3><p>Linear search checks titles; binary search locates a sorted task ID.</p><div class="dsa-value">O(n) / O(log n)</div><span class="mini-note">Choose a method above</span></article>
+        <article class="dsa-card"><span class="dsa-icon">↕</span><h3>Sorting</h3><p>Arrange issues by priority, title or ID.</p><div class="dsa-value">Priority ordering</div><span class="mini-note">Use the sort control above</span></article>
+      </div>
+    </section>
+    <footer>FLOWSTATE <span>·</span> Plan clearly. Execute steadily.</footer>
+  </main>
+
+  <dialog id="issueDialog">
+    <form id="issueForm">
+      <div class="dialog-head"><div><p class="eyebrow">NEW WORK ITEM</p><h2 id="dialogTitle">Create an issue</h2></div><button type="button" class="close" id="closeDialog">×</button></div>
+      <input type="hidden" id="issueId">
+      <label>Title<input id="title" maxlength="100" required placeholder="e.g. Build dashboard"></label>
+      <label>Description<textarea id="description" rows="3" placeholder="Add a few details..."></textarea></label>
+      <div class="form-row">
+        <label>Type<select id="kind"><option value="TASK">Task</option><option value="BUG">Bug</option></select></label>
+        <label>Priority<select id="priority"><option>LOW</option><option selected>MEDIUM</option><option>HIGH</option><option>CRITICAL</option></select></label>
+      </div>
+      <div class="form-row">
+        <label>Assignee<input id="assignee" placeholder="Name"></label>
+        <label>Status<select id="status"><option value="BACKLOG">Backlog</option><option value="IN_PROGRESS">In progress</option><option value="REVIEW">Review</option><option value="DONE">Done</option></select></label>
+      </div>
+      <button class="primary full" type="submit">Save issue</button>
+    </form>
+  </dialog>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
